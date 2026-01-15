@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Refund</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <img src="assets/logo.svg" alt="">
+    </header>
+    <main>
+        <section id="section1">
+            <div>
+                <h1>Solicitação de reembolso</h1>
+                <p>Informe os dados da despesa para solicitar reembolso.<br>A despesa será analisada e reembolsada em até 30 dias.</p>
+            </div>
+            <div>
+                <form action="">
+                    <div>
+                        <label for="title">Titulo da despesa</label>
+                        <input type="text" name="title" id="title" required>
+                    </div>
+                    <div>
+                        <div>
+                            <label for="category">Categoria</label>
+                            <div class="select-wrapper">
+                                <select name="category" id="category" required>
+                                    <option value="Alimentação">Alimentação</option>
+                                    <option value="Hospedagem">Hospedagem</option>
+                                    <option value="Transporte">Transporte</option>
+                                    <option value="Serviços">Serviços</option>
+                                    <option value="Outros">Outros</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="amount">Valor</label>
+                            <input type="text" name="amount" id="amount" placeholder="R$ 0,00" required>
+                        </div>
+                    </div>
+                        <input type="submit" id="add-expense" value="Adicionar despesa">
+                </form>
+            </div>
+        </section>
+
+        <section id="section2">
+            <div>
+                <h5>Minhas Solicitações <label id="notification">0 despesas</label></h5>
+                <p id="totalAmount"><span>R$ </span>0,00</p>
+            </div>
+            <div>
+                <ul class="flex" id="expense-list">
+                    
+                </ul>
+            </div>
+        </section>
+    </main>
+    <script src="scripts.js"></script>
+</body>
+</html>
