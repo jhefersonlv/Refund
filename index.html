@@ -1,67 +1,84 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+
     <title>Refund</title>
+  </head>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-    <header>
-        <img src="assets/logo.svg" alt="">
-    </header>
+  <body>
     <main>
-        <section id="section1">
-            <div>
-                <h1>Solicitação de reembolso</h1>
-                <p>Informe os dados da despesa para solicitar reembolso.<br>A despesa será analisada e reembolsada em até 30 dias.</p>
-            </div>
-            <div>
-                <form action="">
-                    <div>
-                        <label for="title">Titulo da despesa</label>
-                        <input type="text" name="title" id="title" required>
-                    </div>
-                    <div>
-                        <div>
-                            <label for="category">Categoria</label>
-                            <div class="select-wrapper">
-                                <select name="category" id="category" required>
-                                    <option value="Alimentação">Alimentação</option>
-                                    <option value="Hospedagem">Hospedagem</option>
-                                    <option value="Transporte">Transporte</option>
-                                    <option value="Serviços">Serviços</option>
-                                    <option value="Outros">Outros</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div>
-                            <label for="amount">Valor</label>
-                            <input type="text" name="amount" id="amount" placeholder="R$ 0,00" required>
-                        </div>
-                    </div>
-                        <input type="submit" id="add-expense" value="Adicionar despesa">
-                </form>
-            </div>
-        </section>
+      <img src="./assets/logo.svg" alt="Convert logo" class="logo" />
 
-        <section id="section2">
-            <div>
-                <h5>Minhas Solicitações <label id="notification">0 despesas</label></h5>
-                <p id="totalAmount"><span>R$ </span>0,00</p>
-            </div>
-            <div>
-                <ul class="flex" id="expense-list">
-                    
-                </ul>
-            </div>
-        </section>
+      <section>
+        <form id="form">
+          <h1>Solicitação de reembolso</h1>
+          <p>
+            Informe os dados da despesa para solicitar reembolso. A despesa será
+            analisada e reembolsada em até 30 dias.
+          </p>
+
+          <fieldset>
+            <legend>Nome da despesa</legend>
+            <input type="text" id="expense" name="expense" required />
+          </fieldset>
+
+          <div class="inputs-row">
+            <fieldset>
+              <legend>Categoria</legend>
+              <select id="category" name="category" required>
+                <option value="" disabled selected hidden>Selecione</option>
+                <option value="food">Alimentação</option>
+                <option value="host">Hospedagem</option>
+                <option value="services">Serviços</option>
+                <option value="transport">Transporte</option>
+                <option value="others">Outros</option>
+              </select>
+            </fieldset>
+
+            <fieldset>
+              <legend>Valor da despesa</legend>
+              <input
+                type="text"
+                name="amount"
+                id="amount"
+                placeholder="R$ 0,00"
+                required
+              />
+            </fieldset>
+          </div>
+
+          <button type="submit">Adicionar despesa</button>
+        </form>
+
+        <aside>
+          <header>
+            <p>
+              Minhas solicitações <i>&bullet;</i>
+              <span id="totalExpense">0 despesas</span>
+            </p>
+            <h2 id="totalAmount"><small>R$</small>0,00</h2>
+          </header>
+
+          <ul>
+            
+          </ul>
+        </aside>
+      </section>
     </main>
+
     <script src="scripts.js"></script>
-</body>
+
+  </body>
 </html>
